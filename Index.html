@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Xem Trước Camera Điện Thoại</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    margin: 0;
+    background: black;
+}
+video {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+}
+#text {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #0f0;
+    background: rgba(0,0,0,0.6);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: Arial;
+}
+</style>
+</head>
+<body>
+
+<video id="video" autoplay playsinline></video>
+<div id="text">📷 Xem trước camera</div>
+
+<script>
+navigator.mediaDevices.getUserMedia({
+    video: { facingMode: "environment" }, // camera sau
+    audio: false
+}).then(stream => {
+    document.getElementById("video").srcObject = stream;
+}).catch(err => {
+    alert("Không mở được camera: " + err);
+});
+</script>
+
+</body>
+</html>
